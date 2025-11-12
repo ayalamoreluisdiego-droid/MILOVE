@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Pantalla de contraseña */
+        #password-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            position: relative;
+        }
+
+        .password-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .password-container h1 {
+            color: #c2185b;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .password-container p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        #password-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f48fb1;
+            border-radius: 15px;
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #password-error {
+            color: #d32f2f;
+            margin-bottom: 20px;
+            min-height: 20px;
+            font-weight: bold;
+        }
+
+        .btn-enter {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-enter:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contenido principal */
+        #main-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section h2 {
+            color: #c2185b;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .section p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .music-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .music-section h3 {
+            color: #c2185b;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 20px;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            .section {
+                padding: 25px;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de contraseña -->
+    <div id="password-screen">
+        <div class="password-container">
+            <h1>💝 Solo para ti 💝</h1>
+            <p>Ingresa la contraseña especial</p>
+            <input type="password" id="password-input" placeholder="día especial para nosotros">
+            <div id="password-error"></div>
+            <button class="btn-enter" onclick="checkPassword()">Entrar</button>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div id="main-content">
+        <!-- Audio que se reproduce automáticamente -->
+        <audio id="background-music" autoplay loop>
+            <source src="AQUI_COLOCA_LA_URL_DE_TU_CANCION.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="container">
+            <header>
+                <h1>Para Ti, Mi niña</h1>
+                <p style="font-size: 1.3em;">Eres lo más valioso que tengo en mi vida</p>
+            </header>
+
+            <div class="section">
+                <h2>💖 Lo Que Significas Para Mí</h2>
+                <p>
+                    Quiero que sepas que eres tu la persona más importante en mi vida. Cada día a tu lado es un regalo, 
+                    y quiero que te sientas siempre amada, valorada y respetada. Tu felicidad y comodidad son mi prioridad, 
+                    y estoy comprometido a hacer todo lo posible para que te sientas segura conmigo.
+                </p>
+                <p style="margin-top: 20px;">
+                    Eres mi razón de sonreír, mi inspiración diaria, y la luz que ilumina mi camino. 
+                    No hay palabras suficientes para expresar todo lo que siento por ti.
+                    y lo digo enserio, el valor que representas para mi es inmenso, sin embargo se que hay veces 
+                    que mis acciones demuestran lo contrario y te hacen sentir confundida, solo quiero que sepas que eres algo valioso
+                    para mi, y si te cuase daño a través de mis acciones quiero que me disculpes.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>Tu Comodidad Es Lo Más Importante para mi</h2>
+                <p>
+                    Quiero que siempre te sientas libre de hablar conmigo sobre cualquier cosa. Si en algún momento 
+                    mis acciones o palabras te han hecho sentir incómoda o te han lastimado, por favor házmelo saber. 
+                    Tu bienestar emocional es lo más importante para mí.
+                </p>
+                <p style="margin-top: 20px;">
+                    tambien quiero que sepas que esta relación es un espacio seguro donde ambos podemos ser nosotros mismos. No tengas miedo de 
+                    expresar tus sentimientos, tus preocupaciones o tus límites. Estoy aquí para escucharte, 
+                    entenderte y apoyarte siempre.
+                </p>
+                <p style="margin-top: 20px; font-weight: bold; color: #c2185b; text-align: center;">
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>MI MOTIVACIÓN PERSONIFICADA</h2>
+                <p style="text-align: center; margin-bottom: 20px;">
+                    Cada momento contigo es un tesoro que guardo en mi corazón
+                </p>
+                <div class="photo-grid">
+                    <div class="photo-item">
+                        <img src="MULTIMEDIA/01.png" alt="Nuestro momento especial 1">
+                    </div>
+                    <div class="photo-item">
+                        <img src="MULTIMEDIA/02.png" alt="Nuestro momento especial 2">
+                    </div>
+                    <div class="photo-item">
+                        <img src="MULTIMEDIA/03.png" alt="Nuestro momento especial 3">
+                    </div>
+                    <div class="photo-item">
+                        <img src="MULTIMEDIA/04.png" alt="Nuestro momento especial 4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="music-section">
+                <h3>“Para ti, porque eres mi razón y mi calma”</h3>
+                <p>SOLO ESCUCHA...........😶‍🌫️</p>
+                <audio controls>
+                    <source src="MULTIMEDIA/Franco De Vita - Te Amo (Letra).mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+                <audio controls>
+                    <source src="MULTIMEDIA/Camilo, Evaluna Montaner - Por Primera Vez (Official Video).mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+                <h2>TE AMO DESDE EL PRIMER MOMENTO EN QUE TE VI..............</h2>
+            </div>
+
+            <div class="section">
+                <h2>💌 Mi Promesa Para Ti</h2>
+                <p>
+                    Prometo siempre escucharte con atención y empatía. Prometo respetar tus límites y valorar 
+                    tus sentimientos. Prometo trabajar cada día para ser mejor persona y mejor pareja para ti.
+                </p>
+                <p style="margin-top: 20px;">
+                    Si alguna vez sientes que algo no está bien, que mis acciones te incomodan o te lastiman, 
+                    por favor no dudes en decírmelo. Quiero aprender, crecer y mejorar contigo. Tu confianza 
+                    es lo más preciado que tengo, y haré todo lo posible por cuidarla.
+                </p>
+                <p style="margin-top: 20px; text-align: center; font-size: 1.3em; color: #c2185b;">
+                </p>
+            </div>
+
+            <footer>
+                Con todo mi amor, siempre 💕
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Verificar contraseña
+        function checkPassword() {
+            const input = document.getElementById('password-input');
+            const error = document.getElementById('password-error');
+            
+            if (input.value === '28') {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                
+                // Intentar reproducir la música automáticamente
+                const music = document.getElementById('background-music');
+                music.play().catch(err => {
+                    console.log('La reproducción automática fue bloqueada por el navegador');
+                });
+                
+                createHearts();
+                createSparkles();
+            } else {
+                error.textContent = '❌ Contraseña incorrecta, intenta de nuevo';
+                input.value = '';
+                input.style.borderColor = '#d32f2f';
+                setTimeout(() => {
+                    error.textContent = '';
+                    input.style.borderColor = '#f48fb1';
+                }, 2000);
+            }
+        }
+
+        // Permitir enter para enviar
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Crear corazones flotantes
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['❤️', '💖', '💕', '💗', '💝'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.5;
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 800);
+        }
+
+        // Crear destellos
+        function createSparkles() {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
